@@ -1,6 +1,4 @@
 {
-  pkgs,
-  lib,
   nixvimModule,
   inputs,
   ...
@@ -11,7 +9,6 @@
       nixvimModule
       inputs.nix-index-database.homeModules.default
       ../../dots/shell
-      ../../dots/fastfetch
       ../../dots/dev-tools
       ../../dots/cloud-tools
       ./gitconfig.nix
@@ -25,10 +22,6 @@
       enable = true;
       nix-direnv.enable = true;
     };
-
-    home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [
-      pkgs.nerd-fonts.caskaydia-cove
-    ];
 
     home.sessionVariables = {
       EDITOR = "nvim";

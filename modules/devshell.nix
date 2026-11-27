@@ -4,6 +4,18 @@
 
   perSystem =
     { config, pkgs, ... }:
+    let
+      baseShell = pkgs.mkShell {
+        packages = with pkgs; [
+          just
+          jq
+          zsh
+        ];
+        shellHook = ''
+          export SHELL=${pkgs.zsh}/bin/zsh
+        '';
+      };
+    in
     {
       treefmt = {
         projectRootFile = "flake.nix";
@@ -16,22 +28,17 @@
       };
 
       devShells.default = pkgs.mkShell {
+        inputsFrom = [ baseShell ];
         packages = with pkgs; [
-          just
-          jq
           nh
           statix
           nixd
-          zsh
           inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
         ];
-        shellHook = ''
-          export SHELL=${pkgs.zsh}/bin/zsh
-        '';
       };
 
       devShells.web = pkgs.mkShell {
-        inputsFrom = [ config.devShells.default ];
+        inputsFrom = [ baseShell ];
         packages = with pkgs; [
           nodejs
           pnpm
@@ -41,7 +48,7 @@
         ];
       };
       devShells.go = pkgs.mkShell {
-        inputsFrom = [ config.devShells.default ];
+        inputsFrom = [ baseShell ];
         packages = with pkgs; [
           go
           golangci-lint
@@ -49,7 +56,7 @@
         ];
       };
       devShells.python = pkgs.mkShell {
-        inputsFrom = [ config.devShells.default ];
+        inputsFrom = [ baseShell ];
         packages = [
           pkgs.basedpyright
           (pkgs.python313.withPackages (
@@ -68,9 +75,12 @@
         inputsFrom = [ config.devShells.default ];
         packages = with pkgs; [
           ansible
+          awscli2
           hcloud
+          iperf3
           opentofu
           openbao
+          pwgen
           yaml-language-server
           terraform-ls
         ];

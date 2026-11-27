@@ -5,13 +5,10 @@
   ...
 }:
 {
-  options.dots.cloud-tools.enable = lib.mkEnableOption "cloud/infra CLI toolchain (hcloud, opentofu, openbao, lefthook)";
+  options.dots.cloud-tools.enable = lib.mkEnableOption "infrastructure workflow helpers (lefthook, lazyssh)";
 
   config = lib.mkIf config.dots.cloud-tools.enable {
     home.packages = with pkgs; [
-      hcloud
-      opentofu
-      openbao
       lefthook
       lazyssh
     ];

@@ -65,14 +65,25 @@ nix develop ~/git/nix-config#<shell>
 | Shell | Tools |
 | --- | --- |
 | `default` | Zsh, just, jq, nh, statix, agenix, nixd |
-| `infra` | Ansible, OpenTofu, hcloud, OpenBao, YAML / Terraform language servers |
+| `infra` | Default tools, Ansible, AWS CLI, OpenTofu, hcloud, OpenBao, iperf3, pwgen, YAML / Terraform language servers |
 | `web` | Node, pnpm, TypeScript, web language servers |
 | `go` | Go, golangci-lint, gopls |
 | `python` | Python 3.13, ipykernel, basedpyright |
 
-Each shell inherits `default`. For direnv, add
+All shells include Zsh, just and jq. Nix administration tools stay in `default`
+and `infra`. For direnv, add
 `use flake "$HOME/git/nix-config#<shell>"` to the project's `.envrc`, then run
 `direnv allow`.
+
+OpenTofu, hcloud, OpenBao, AWS CLI, iperf3 and pwgen are provided by the `infra`
+shell rather than installed globally. Enter it with
+`nix develop ~/git/nix-config#infra`.
+
+Neovim uses a basic profile on VPS, HTPC and Home Assistant. Lambda and Columbia
+enable `dots.nvim.development.enable` for language servers, completion, Treesitter,
+Telescope, Gitsigns and Surround.
+Fastfetch is installed on Lambda and Columbia; the Caskaydia Cove font stays on
+those workstations.
 
 VSCodium settings: [settings.json](modules/dots/vscodium/settings.json).
 Gruvbox palette: [palette.nix](modules/dots/gruvbox/palette.nix).

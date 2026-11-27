@@ -96,16 +96,10 @@ in
       shellAliases = {
         ".." = "cd ..";
         "..." = "cd ../..";
-        cat = "bat";
-        find = "fd -H";
         ls = "eza --color=always --group-directories-first";
         la = "eza -la --color=always --group-directories-first";
         ll = "eza -l --color=always --group-directories-first";
         lt = "eza -aT --color=always --group-directories-first";
-        "l." = "eza -a | egrep '^\\.'";
-        grep = "grep --color=auto";
-        egrep = "egrep --color=auto";
-        fgrep = "fgrep --color=auto";
         cp = "cp -i";
         mv = "mv -i";
         rm = "rm -i";
@@ -113,10 +107,6 @@ in
         ipp = "curl -fsS https://ipinfo.io/ip";
         sudo = "sudo ";
         yt = "yt-dlp --add-metadata -i";
-        playlist = "yt-dlp -o '%(playlist)s/%(playlist_index)s - %(title)s.%(ext)s' ";
-        playlist3 = "yt-dlp -x --audio-format mp3 --audio-quality 0 --embed-thumbnail --add-metadata -o '%(playlist)s/%(playlist_index)s - %(title)s.%(ext)s' ";
-        ytv = "yt -f bestvideo";
-        yta = "yt -x -f bestaudio/best";
         ytmp3 = "yt-dlp -x --audio-format mp3 --audio-quality 0 --embed-thumbnail --add-metadata ";
       }
       // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {

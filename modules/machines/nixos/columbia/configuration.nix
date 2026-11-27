@@ -90,12 +90,14 @@ in
 
   home-manager.users.hdjenkov = {
     imports = [
+      ../../../dots/fastfetch
       ../../../dots/ghostty
       ../../../dots/vscodium
       ../../../dots/gruvbox
     ];
     dots.dev-tools.enable = true;
     dots.cloud-tools.enable = true;
+    dots.nvim.development.enable = true;
     programs.ghostty.package = lib.mkForce (
       pkgs.symlinkJoin {
         name = "ghostty-radeon-${ghosttyPkg.version}";
@@ -115,6 +117,7 @@ in
     home.packages =
       with pkgs;
       [
+        nerd-fonts.caskaydia-cove
         eza
         fd
         ffmpeg

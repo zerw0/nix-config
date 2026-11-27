@@ -13,6 +13,7 @@
 
   home-manager.users.hdjenkov = {
     imports = [
+      ../../../dots/fastfetch
       ../../../dots/ghostty
       ../../../dots/karabiner
       ../../../dots/vscodium
@@ -21,6 +22,7 @@
 
     dots.dev-tools.enable = true;
     dots.cloud-tools.enable = true;
+    dots.nvim.development.enable = true;
 
     home.packages = with pkgs; [
       eza

@@ -6,17 +6,14 @@
   ...
 }:
 {
-  options.dots.dev-tools.enable = lib.mkEnableOption "developer CLI tools (nix, git, glab, gh, awscli, agenix)";
+  options.dots.dev-tools.enable = lib.mkEnableOption "everyday developer CLI tools";
 
   config = lib.mkIf config.dots.dev-tools.enable {
     home.packages = with pkgs; [
       nixd
       glab
-      awscli2
-      pwgen
       age
       git-lfs
-      iperf3
       just
       jq
       yq-go

@@ -1,10 +1,18 @@
 {
+  config,
+  lib,
   pkgs,
   nixvimNixpkgs,
   ...
 }:
+let
+  development = config.dots.nvim.development.enable;
+in
 {
-  programs.nixvim = {
+  options.dots.nvim.development.enable =
+    lib.mkEnableOption "Neovim development plugins and language servers";
+
+  config.programs.nixvim = {
     enable = true;
     enableMan = false;
     nixpkgs.source = nixvimNixpkgs;
@@ -48,7 +56,7 @@
       settings.contrast = "hard";
     };
 
-    plugins = {
+    plugins = lib.mkIf development {
       lsp = {
         enable = true;
         servers = {
@@ -84,11 +92,11 @@
         enable = true;
         autoEnableSources = true;
         settings = {
+          snippet.expand = "function(args) vim.snippet.expand(args.body) end";
           sources = [
             { name = "nvim_lsp"; }
             { name = "path"; }
             { name = "buffer"; }
-            { name = "luasnip"; }
           ];
           mapping = {
             "<C-Space>" = "cmp.mapping.complete()";
@@ -104,7 +112,6 @@
       cmp-nvim-lsp.enable = true;
       cmp-buffer.enable = true;
       cmp-path.enable = true;
-      luasnip.enable = true;
       treesitter = {
         enable = true;
         grammarPackages = with pkgs.vimPlugins.nvim-treesitter.builtGrammars; [
@@ -135,13 +142,6 @@
           yaml
         ];
       };
-      neo-tree = {
-        enable = true;
-        settings = {
-          close_if_last_window = true;
-          window.width = 30;
-        };
-      };
       telescope = {
         enable = true;
         keymaps = {
@@ -152,7 +152,6 @@
         };
         extensions.fzf-native.enable = true;
       };
-      fugitive.enable = true;
       gitsigns = {
         enable = true;
         settings = {
@@ -165,25 +164,11 @@
           };
         };
       };
-      lualine = {
-        enable = true;
-        settings.options.theme = "gruvbox";
-      };
-      web-devicons.enable = true;
-      indent-blankline.enable = true;
-      nvim-autopairs.enable = true;
-      comment.enable = true;
+      web-devicons.enable = false;
       vim-surround.enable = true;
-      emmet.enable = true;
-      startify.enable = true;
-
     };
 
-    extraPlugins = with pkgs.vimPlugins; [
-      goyo-vim
-    ];
-
-    autoCmd = [
+    autoCmd = lib.optionals development [
       {
         event = "FileType";
         pattern = "python";
@@ -200,25 +185,9 @@
         ];
         command = "setlocal tabstop=2 softtabstop=2 shiftwidth=2 expandtab";
       }
-      {
-        event = "FileType";
-        pattern = "markdown";
-        command = "Goyo | set nonumber";
-      }
     ];
 
     keymaps = [
-      {
-        mode = "n";
-        key = ";g";
-        action = ":Goyo<CR>";
-        options.desc = "Toggle Goyo";
-      }
-      {
-        mode = "n";
-        key = "q";
-        action = "<Nop>";
-      }
       {
         mode = "n";
         key = "Q";
@@ -230,12 +199,8 @@
         action = ":lcl<CR>:pc<CR>:cclose<CR>";
         options.desc = "Close lists";
       }
-      {
-        mode = "n";
-        key = "<leader>e";
-        action = ":Neotree toggle<CR>";
-        options.desc = "Toggle file tree";
-      }
+    ]
+    ++ lib.optionals development [
       {
         mode = "n";
         key = "]h";
@@ -297,29 +262,5 @@
         options.desc = "Code action";
       }
     ];
-
-    extraConfigLua = ''
-      vim.g.goyo_width = "80%"
-      vim.g.goyo_height = "80%"
-
-      vim.g.startify_files_number = 18
-      vim.g.startify_session_persistence = 1
-      vim.g.startify_lists = {
-          { type = 'dir', header = {'   Recent files'} },
-          { type = 'sessions', header = {'   Saved sessions'} },
-      }
-      vim.g.startify_custom_header = {
-          "  ",
-          "   ╻ ╻   ╻   ┏┳┓",
-          "   ┃┏┛   ┃   ┃┃┃",
-          "   ┗┛    ╹   ╹ ╹",
-          "   ",
-      }
-
-      vim.cmd([[
-          hi StatusLine ctermbg=none cterm=bold
-          hi StatusLineNC ctermfg=white
-      ]])
-    '';
   };
 }

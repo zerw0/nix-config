@@ -85,6 +85,9 @@ Telescope, Gitsigns and Surround.
 Fastfetch is installed on Lambda and Columbia; the Caskaydia Cove font stays on
 those workstations.
 
+Terminal.app uses the Ghostty font and colors. Profile and preference backup:
+`~/.config/terminal/`.
+
 VSCodium settings: [settings.json](modules/dots/vscodium/settings.json).
 Gruvbox palette: [palette.nix](modules/dots/gruvbox/palette.nix).
 App theme imports: `~/.config/gruvbox/README.txt`.

@@ -15,6 +15,7 @@
     imports = [
       ../../../dots/fastfetch
       ../../../dots/ghostty
+      ../../../dots/terminal
       ../../../dots/karabiner
       ../../../dots/vscodium
       ../../../dots/gruvbox

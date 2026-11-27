@@ -13,7 +13,7 @@
       InitialKeyRepeat = 15;
       KeyRepeat = 2;
       AppleShowAllExtensions = true;
-      AppleShowScrollBars = "Always";
+      AppleShowScrollBars = "WhenScrolling";
       NSAutomaticCapitalizationEnabled = false;
       NSAutomaticDashSubstitutionEnabled = false;
       NSAutomaticPeriodSubstitutionEnabled = false;

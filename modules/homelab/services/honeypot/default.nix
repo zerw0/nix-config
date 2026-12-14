@@ -15,7 +15,17 @@ in
     trapPorts = lib.mkOption {
       type = lib.types.listOf lib.types.port;
       # telnet, SMB, MSSQL, MySQL, RDP, PostgreSQL, VNC, Redis, alt-HTTP admin
-      default = [ 23 445 1433 3306 3389 5432 5900 6379 8291 ];
+      default = [
+        23
+        445
+        1433
+        3306
+        3389
+        5432
+        5900
+        6379
+        8291
+      ];
       description = "Ports nothing listens on publicly; one SYN to any of them bans the source on all ports.";
     };
     banTime = lib.mkOption {
@@ -65,7 +75,7 @@ in
 
     services.fail2ban.jails.honeypot = {
       filter.Definition = {
-        failregex = ''^.*${logPrefix}.* SRC=<ADDR> '';
+        failregex = "^.*${logPrefix}.* SRC=<ADDR> ";
         journalmatch = "_TRANSPORT=kernel";
       };
       settings = {

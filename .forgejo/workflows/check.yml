@@ -7,7 +7,7 @@ on:
 
 jobs:
   check:
-    runs-on: docker
+    runs-on: ubuntu-latest
     container:
       image: nixos/nix:2.33.1
     steps:

@@ -35,6 +35,8 @@ in
       '';
     };
 
-    systemd.services.caddy.serviceConfig.EnvironmentFile = [ config.homelab.cloudflare.dnsCredentialsFile ];
+    systemd.services.caddy.serviceConfig.EnvironmentFile = [
+      config.homelab.cloudflare.dnsCredentialsFile
+    ];
   };
 }

@@ -3,7 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # Keep the 26.11 revision used by Home Manager until both HM and Nixvim support 27.05.
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/b758f1622588b4d5ce019971748a68be80e5943c";
 
     flake-parts = {
       url = "github:hercules-ci/flake-parts";

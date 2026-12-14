@@ -588,11 +588,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1794954249,
-        "narHash": "sha256-0JG57JSLe4LC2N/ivfaGpubVRiBE328MDs6rYUMrCa4=",
+        "lastModified": 1797277240,
+        "narHash": "sha256-Tl9c5baQ92YvdZHROzMg7hCOQVdCEn9LAxNDzrFlhO8=",
         "ref": "refs/heads/main",
-        "rev": "4452ecc1ada2129e1251e20bb2aa7bd59ea96f16",
-        "revCount": 25,
+        "rev": "265f87db8e65641ca3ba7fdb8ff635f05bb4deed",
+        "revCount": 26,
         "type": "git",
         "url": "ssh://git@git.zerw.xyz/hdjenkov/nix-private.git"
       },

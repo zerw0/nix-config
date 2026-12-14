@@ -57,7 +57,17 @@ jobs:
           fi
 
       - name: Evaluate all configurations
-        run: nix --extra-experimental-features 'nix-command flakes' flake check --no-build --all-systems --no-write-lock-file
+        # Not `nix flake check --no-build`: upstream Nix runs that in read-only store mode, so filtered
+        # sources (twayblade: cleanSourceWith + cargoLock.lockFile = "${source}/Cargo.lock") are never
+        # added to the store and reading them fails with "path ... is not valid". nix eval instantiates normally.
+        run: |
+          set -eu
+          for kind in nixosConfigurations darwinConfigurations; do
+            for h in $(nix eval --no-write-lock-file --raw ".#$kind" --apply 'x: builtins.concatStringsSep " " (builtins.attrNames x)'); do
+              nix eval --no-write-lock-file --raw ".#$kind.$h.config.system.build.toplevel.drvPath" >/dev/null
+              echo "ok  $kind.$h"
+            done
+          done
 
       - name: Remove SSH credentials
         if: always()

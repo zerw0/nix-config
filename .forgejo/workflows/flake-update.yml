@@ -17,10 +17,17 @@ jobs:
     container:
       image: nixos/nix:2.33.1
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: main
-          fetch-depth: 0
+      # actions/checkout is a Node action and nixos/nix has no node: plain git instead
+      - name: Checkout main
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          git config --global --add safe.directory '*'
+          git init -q .
+          git remote add origin "https://ci:${TOKEN}@${GITHUB_SERVER_URL#https://}/${GITHUB_REPOSITORY}.git"
+          git fetch -q origin main
+          git checkout -q -B main FETCH_HEAD
 
       - name: Enable flakes
         run: |
@@ -80,7 +87,7 @@ jobs:
           git checkout -B "$BRANCH"
           git add flake.lock
           git commit -q -m "flake.lock: update inputs" -m "$(grep -E "Updated input" /tmp/update.log | sed -E 's/^• //' || true)"
-          git push -f "https://ci:${TOKEN}@${SERVER#https://}/${REPO}.git" "HEAD:refs/heads/$BRANCH"
+          git push -q -f origin "HEAD:refs/heads/$BRANCH"
           body=$(printf 'Automated weekly update (excluded: %s). Evaluation of all configurations passed.\n\n```\n%s\n```\n' \
             "$EXCLUDE" "$(grep -A1 -E "Updated input" /tmp/update.log | grep -vE '^--$' || true)")
           code=$(BODY="$body" curl -s -o /tmp/pr.json -w '%{http_code}' -X POST \

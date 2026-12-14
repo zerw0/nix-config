@@ -16,6 +16,24 @@
 
   system.stateVersion = "25.11";
 
+  # Remove when the pinned nixpkgs delivers the NGINX2Root fixes.
+  nixpkgs.overlays = [
+    (final: prev: {
+      nginx = final.nginxStable;
+      nginxStable =
+        if prev.lib.versionOlder prev.nginxStable.version "1.30.7" then
+          prev.nginxStable.overrideAttrs {
+            version = "1.30.7";
+            src = prev.fetchurl {
+              url = "https://nginx.org/download/nginx-1.30.7.tar.gz";
+              hash = "sha256-JWW1yDcFDpWPcPsPc8SOK8pFQq00n9NW9G+wxyYQvG4=";
+            };
+          }
+        else
+          prev.nginxStable;
+    })
+  ];
+
   age.secrets.hashedUserPassword.file = "${inputs.secrets}/hashedUserPassword.age";
   users.users.hdjenkov.hashedPasswordFile = config.age.secrets.hashedUserPassword.path;
 
@@ -28,7 +46,12 @@
   homelab.enable = true;
   homelab.cloudflare.dnsCredentialsFile = config.age.secrets.cloudflareApiToken.path;
 
-  homelab.services.caddy.enable = true;
+  homelab.services.caddy = {
+    enable = true;
+    extraPlugins = [ "github.com/hslatman/caddy-crowdsec-bouncer@v0.15.1" ];
+    pluginsHash = "sha256-8eRp3RW5d4Zzawz0XuVtmG/6ijJp7ZNHK8syt1ZrWnI=";
+  };
+  homelab.services.crowdsec.enable = true;
   homelab.services.postgresql.enable = true;
   homelab.services.forgejo.enable = true;
   homelab.services.forgejo-runner.enable = true;
@@ -42,7 +65,7 @@
     manageConfigInHeadplane = true;
     nameservers = [
       "10.0.1.1"
-      "1.1.1.1"
+      "94.140.14.14" # AdGuard public DNS: filtered fallback when the home router is down
     ];
     oidc = {
       enable = true;
@@ -67,17 +90,8 @@
         hass = "10.0.1.202/32";
         router = "10.0.1.1/32";
       };
+      # Mirrors the live database policy (headscale policy get), synced 2026-12-14.
       acls = [
-        # Inbound visibility lets the agent read local Tailnet host information
-        # without granting it outbound connections to members or subnet routes.
-        {
-          action = "accept";
-          src = [
-            "autogroup:member"
-            "tag:private"
-          ];
-          dst = [ "tag:headplane-agent:443" ];
-        }
         {
           action = "accept";
           src = [ "group:admin" ];
@@ -86,27 +100,21 @@
         {
           action = "accept";
           src = [ "group:family" ];
-          dst = [ "zenit:443" ];
+          dst = [
+            "zenit:443"
+            "hass:443"
+            "autogroup:self:*"
+          ];
         }
         {
           action = "accept";
-          src = [ "group:family" ];
-          dst = [ "hass:443,8123" ];
-        }
-        {
-          action = "accept";
-          src = [ "group:family" ];
+          src = [ "autogroup:member" ];
           dst = [ "router:53" ];
         }
         {
           action = "accept";
           src = [ "autogroup:member" ];
           dst = [ "autogroup:internet:*" ];
-        }
-        {
-          action = "accept";
-          src = [ "group:family" ];
-          dst = [ "autogroup:self:*" ];
         }
       ];
     };
@@ -121,6 +129,8 @@
     encryptionKeyFile = config.age.secrets.pocketIdEncryptionKey.path;
   };
   homelab.services.uptime-kuma.enable = true;
+  homelab.services.fail2ban.enable = true;
+  homelab.services.honeypot.enable = true;
   homelab.services.frps = {
     enable = true;
     tokenFile = config.age.secrets.frpsToken.path;

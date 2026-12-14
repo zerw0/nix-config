@@ -23,7 +23,11 @@ in
       enable = true;
       drivers = [ pkgs.brlaser ];
       listenAddresses = [ "*:${toString cfg.port}" ];
-      allowFrom = [ "all" ];
+      # LAN only; tailnet clients arrive SNATed as 10.0.1.1 via the router.
+      allowFrom = [
+        "localhost"
+        "10.0.1.0/24"
+      ];
       browsing = true;
       defaultShared = true;
       webInterface = true;

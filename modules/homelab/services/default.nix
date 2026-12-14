@@ -20,5 +20,8 @@
     ./kiosk
     ./home-assistant
     ./mosquitto
+    ./fail2ban
+    ./honeypot
+    ./crowdsec
   ];
 }

@@ -26,14 +26,19 @@
 
   networking.firewall = {
     enable = true;
+    # HA (8123) and scanservjs (8080) are only served through Caddy on 443; the kiosk uses loopback.
     allowedTCPPorts = [
       80
       443
       631
-      1883
-      8080
-      8123
     ];
+    # MQTT: only Frigate on zenit connects from the network (Home Assistant uses loopback).
+    extraCommands = ''
+      iptables -A nixos-fw -p tcp --dport 1883 -s 10.0.1.10 -j nixos-fw-accept
+    '';
+    extraStopCommands = ''
+      iptables -D nixos-fw -p tcp --dport 1883 -s 10.0.1.10 -j nixos-fw-accept 2>/dev/null || true
+    '';
     allowedUDPPorts = [
       631
       1900

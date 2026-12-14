@@ -15,7 +15,7 @@ jobs:
   update:
     runs-on: ubuntu-latest
     container:
-      image: nixos/nix:2.33.1
+      image: nixos/nix:2.35.6
     steps:
       # actions/checkout is a Node action and nixos/nix has no node: plain git instead
       - name: Checkout main

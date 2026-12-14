@@ -33,9 +33,12 @@ diff-lambda:
 rollback-lambda:
     sudo darwin-rebuild --rollback
 
-# Connection addresses, users and ports belong in ~/.ssh/config.
+# Connection addresses, users and ports belong in ~/.ssh/config (Host <name> = the configuration name).
 # Override with: just --set local-build "alias ..." deploy alias
 local-build := ""
+# Remote sudo: 'passwordless' needs NOPASSWD on the target (vps and hass have it).
+# Override with: just --set elevation auto deploy <host>
+elevation := "passwordless"
 
 deploy host: (_deploy host "switch")
 
@@ -57,7 +60,7 @@ _deploy host sub:
     else
         build=(--build-host '{{host}}')
         case " {{local-build}} " in *" {{host}} "*) build=();; esac
-        nh os {{sub}} -H '{{host}}' --target-host '{{host}}' "${build[@]}" .
+        nh os {{sub}} -H '{{host}}' --target-host '{{host}}' "${build[@]}" -e '{{elevation}}' .
     fi
 
 # Run before the first deployment with persistent Headplane state.
